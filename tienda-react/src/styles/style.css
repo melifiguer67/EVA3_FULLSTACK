@@ -6,65 +6,144 @@
   --color-accent: #159686;
   --color-text: #18141D;
   --color-on-primary: #FFFFFF;
+
+  --color-primary-hover: #5e3486;
+  --color-secondary-hover: #9a6f47;
+  --color-accent-hover: #107a6d;
+  --color-border: rgba(115, 66, 162, 0.2);
+
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-text);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 115, 66, 162;
+  --bs-secondary: var(--color-secondary);
+  --bs-secondary-rgb: 180, 132, 87;
+  --bs-success: var(--color-accent);
+  --bs-success-rgb: 21, 150, 134;
+  --bs-link-color: var(--color-accent);
+  --bs-link-hover-color: var(--color-accent-hover);
+  --bs-border-color: var(--color-border);
 }
 
+/* 60% Background y Surface */
+html,
 body {
   background-color: var(--color-background);
   color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
 }
 
-.avatar {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--color-primary);
-}
-
-.link-none {
-  text-decoration: none;
+.bg-surface {
+  background-color: var(--color-surface) !important;
   color: var(--color-text);
-  transition: color 0.2s ease;
 }
 
-.link-none:hover {
-  text-decoration: none;
-  color: var(--color-accent);
-}
-
-.precio-descuento {
-  font-size: 0.9rem;
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
-  text-decoration: line-through;
-}
-
-.precio-nuevo {
-  color: var(--color-accent);
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.card-producto {
+.navbar-tienda,
+.footer-tienda,
+.card {
   background-color: var(--color-surface);
   color: var(--color-text);
-  border: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid var(--color-border);
 }
 
-.card-producto:hover {
-  border-color: var(--color-secondary);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 20%, transparent);
-  cursor: pointer;
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
-.breadcrumb-item + .breadcrumb-item::before {
-  content: "|";
-  color: var(--color-secondary);
-  padding: 0 8px;
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-on-primary);
 }
 
-.breadcrumb-item + .breadcrumb-item:last-child::before {
-  content: ">";
+.btn-outline-primary {
   color: var(--color-primary);
-  padding: 0 8px;
+  border-color: var(--color-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-on-primary);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+  color: var(--color-on-primary);
+}
+
+.badge-secondary-custom {
+  background-color: var(--color-secondary);
+  color: var(--color-on-primary);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-primary);
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-primary);
+}
+
+.text-accent {
+  color: var(--color-accent) !important;
+}
+
+.text-primary-brand {
+  color: var(--color-primary) !important;
+}
+
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgba(115, 66, 162, 0.15);
+  border-color: var(--color-secondary);
+}
+
+.admin-sidebar {
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  min-height: calc(100vh - 56px);
+}
+
+.admin-sidebar .nav-link {
+  color: var(--color-text);
+  font-weight: 500;
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-sidebar .nav-link:hover {
+  background-color: rgba(180, 132, 87, 0.2);
+  color: var(--color-primary);
+}
+
+.admin-sidebar .nav-link.active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.admin-header {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
