@@ -5,6 +5,14 @@ import Productos from '../pages/tienda/Productos';
 import DetalleProducto from '../pages/tienda/DetalleProducto';
 import Categorias from '../pages/tienda/Categorias';
 import Ofertas from '../pages/tienda/Ofertas';
+import Carrito from '../pages/tienda/Carrito';
+import Checkout from '../pages/tienda/Checkout';
+import CompraExitosa from '../pages/tienda/CompraExitosa';
+import CompraError from '../pages/tienda/CompraError';
+import Nosotros from '../pages/tienda/Nosotros';
+import Blogs from '../pages/tienda/Blogs';
+import DetalleBlog from '../pages/tienda/DetalleBlog';
+import Contacto from '../pages/tienda/Contacto';
 
 function VistaTemporal({ titulo }) {
   return (
@@ -12,7 +20,7 @@ function VistaTemporal({ titulo }) {
       <div className="card p-4 shadow-sm">
         <h2 className="text-primary-brand mb-3">{titulo}</h2>
         <p className="mb-3">
-          Vista pendiente de migración en la siguiente etapa.
+          Vista pendiente de migración en la Etapa 6 (Autenticación y Panel Admin).
         </p>
         <div>
           <Link to="/" className="btn btn-primary me-2">
@@ -30,7 +38,7 @@ function VistaTemporal({ titulo }) {
 export default function AppRouter() {
   return (
     <Routes>
-      {}
+      {/* Rutas Públicas de la Tienda */}
       <Route element={<TiendaLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/productos" element={<Productos />} />
@@ -38,19 +46,19 @@ export default function AppRouter() {
         <Route path="/categorias" element={<Categorias />} />
         <Route path="/categorias/:categoriaId" element={<Categorias />} />
         <Route path="/ofertas" element={<Ofertas />} />
-        <Route path="/carrito" element={<VistaTemporal titulo="Carrito de Compras" />} />
-        <Route path="/checkout" element={<VistaTemporal titulo="Checkout / Finalizar Compra" />} />
-        <Route path="/compra-exitosa/:ordenId" element={<VistaTemporal titulo="Compra Exitosa" />} />
-        <Route path="/compra-error" element={<VistaTemporal titulo="Error en el Pago" />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/compra-exitosa/:ordenId" element={<CompraExitosa />} />
+        <Route path="/compra-error" element={<CompraError />} />
         <Route path="/login" element={<VistaTemporal titulo="Iniciar Sesión" />} />
         <Route path="/registro" element={<VistaTemporal titulo="Registro de Usuario" />} />
-        <Route path="/nosotros" element={<VistaTemporal titulo="Nosotros" />} />
-        <Route path="/blogs" element={<VistaTemporal titulo="Blog y Noticias" />} />
-        <Route path="/blogs/:id" element={<VistaTemporal titulo="Detalle de Blog" />} />
-        <Route path="/contacto" element={<VistaTemporal titulo="Contacto" />} />
+        <Route path="/nosotros" element={<Nosotros />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:id" element={<DetalleBlog />} />
+        <Route path="/contacto" element={<Contacto />} />
       </Route>
 
-      {}
+      {/* Rutas del Panel Administrativo */}
       <Route path="/admin" element={<VistaTemporal titulo="Admin - Dashboard" />} />
       <Route path="/admin/productos" element={<VistaTemporal titulo="Admin - Productos" />} />
       <Route path="/admin/productos/nuevo" element={<VistaTemporal titulo="Admin - Nuevo Producto" />} />
@@ -69,7 +77,6 @@ export default function AppRouter() {
       <Route path="/admin/reportes" element={<VistaTemporal titulo="Admin - Reportes Generales" />} />
       <Route path="/admin/perfil" element={<VistaTemporal titulo="Admin - Perfil" />} />
 
-      {}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
