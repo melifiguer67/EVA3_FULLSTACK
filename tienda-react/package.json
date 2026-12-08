@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "karma start karma.conf.js",
+    "test:ci": "karma start karma.conf.js --single-run"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
