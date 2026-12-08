@@ -1,0 +1,70 @@
+:root {
+  --color-background: #F8F4FF;
+  --color-surface: #EFE7F7;
+  --color-primary: #7342A2;
+  --color-secondary: #B48457;
+  --color-accent: #159686;
+  --color-text: #18141D;
+  --color-on-primary: #FFFFFF;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+}
+
+.link-none {
+  text-decoration: none;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+}
+
+.link-none:hover {
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.precio-descuento {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  text-decoration: line-through;
+}
+
+.precio-nuevo {
+  color: var(--color-accent);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.card-producto {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-producto:hover {
+  border-color: var(--color-secondary);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  cursor: pointer;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "|";
+  color: var(--color-secondary);
+  padding: 0 8px;
+}
+
+.breadcrumb-item + .breadcrumb-item:last-child::before {
+  content: ">";
+  color: var(--color-primary);
+  padding: 0 8px;
+}
