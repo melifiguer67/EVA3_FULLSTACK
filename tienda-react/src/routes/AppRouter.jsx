@@ -1,4 +1,10 @@
 import { Routes, Route, Navigate, Link } from 'react-router-dom';
+import TiendaLayout from '../layouts/TiendaLayout';
+import Home from '../pages/tienda/Home';
+import Productos from '../pages/tienda/Productos';
+import DetalleProducto from '../pages/tienda/DetalleProducto';
+import Categorias from '../pages/tienda/Categorias';
+import Ofertas from '../pages/tienda/Ofertas';
 
 function VistaTemporal({ titulo }) {
   return (
@@ -6,7 +12,7 @@ function VistaTemporal({ titulo }) {
       <div className="card p-4 shadow-sm">
         <h2 className="text-primary-brand mb-3">{titulo}</h2>
         <p className="mb-3">
-          Ruta configurada correctamente con React Router y paleta triádica activa.
+          Vista pendiente de migración en la siguiente etapa.
         </p>
         <div>
           <Link to="/" className="btn btn-primary me-2">
@@ -25,22 +31,24 @@ export default function AppRouter() {
   return (
     <Routes>
       {}
-      <Route path="/" element={<VistaTemporal titulo="Inicio (Home)" />} />
-      <Route path="/productos" element={<VistaTemporal titulo="Catálogo de Productos" />} />
-      <Route path="/productos/:id" element={<VistaTemporal titulo="Detalle de Producto" />} />
-      <Route path="/categorias" element={<VistaTemporal titulo="Categorías" />} />
-      <Route path="/categorias/:categoriaId" element={<VistaTemporal titulo="Productos por Categoría" />} />
-      <Route path="/ofertas" element={<VistaTemporal titulo="Ofertas Especiales" />} />
-      <Route path="/carrito" element={<VistaTemporal titulo="Carrito de Compras" />} />
-      <Route path="/checkout" element={<VistaTemporal titulo="Checkout / Finalizar Compra" />} />
-      <Route path="/compra-exitosa/:ordenId" element={<VistaTemporal titulo="Compra Exitosa" />} />
-      <Route path="/compra-error" element={<VistaTemporal titulo="Error en el Pago" />} />
-      <Route path="/login" element={<VistaTemporal titulo="Iniciar Sesión" />} />
-      <Route path="/registro" element={<VistaTemporal titulo="Registro de Usuario" />} />
-      <Route path="/nosotros" element={<VistaTemporal titulo="Nosotros" />} />
-      <Route path="/blogs" element={<VistaTemporal titulo="Blog y Noticias" />} />
-      <Route path="/blogs/:id" element={<VistaTemporal titulo="Detalle de Blog" />} />
-      <Route path="/contacto" element={<VistaTemporal titulo="Contacto" />} />
+      <Route element={<TiendaLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/productos" element={<Productos />} />
+        <Route path="/productos/:id" element={<DetalleProducto />} />
+        <Route path="/categorias" element={<Categorias />} />
+        <Route path="/categorias/:categoriaId" element={<Categorias />} />
+        <Route path="/ofertas" element={<Ofertas />} />
+        <Route path="/carrito" element={<VistaTemporal titulo="Carrito de Compras" />} />
+        <Route path="/checkout" element={<VistaTemporal titulo="Checkout / Finalizar Compra" />} />
+        <Route path="/compra-exitosa/:ordenId" element={<VistaTemporal titulo="Compra Exitosa" />} />
+        <Route path="/compra-error" element={<VistaTemporal titulo="Error en el Pago" />} />
+        <Route path="/login" element={<VistaTemporal titulo="Iniciar Sesión" />} />
+        <Route path="/registro" element={<VistaTemporal titulo="Registro de Usuario" />} />
+        <Route path="/nosotros" element={<VistaTemporal titulo="Nosotros" />} />
+        <Route path="/blogs" element={<VistaTemporal titulo="Blog y Noticias" />} />
+        <Route path="/blogs/:id" element={<VistaTemporal titulo="Detalle de Blog" />} />
+        <Route path="/contacto" element={<VistaTemporal titulo="Contacto" />} />
+      </Route>
 
       {}
       <Route path="/admin" element={<VistaTemporal titulo="Admin - Dashboard" />} />
